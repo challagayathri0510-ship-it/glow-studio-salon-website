@@ -1,0 +1,565 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Glow Studio | Beauty & Style</title>
+
+  <style>
+    :root {
+      --brand: #c77b87;
+      --brand-dark: #914f5c;
+      --gold: #c5a05a;
+      --ink: #382d30;
+      --paper: #fffaf6;
+      --muted: #786d70;
+      --blush: #f8e9e9;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* NAVBAR */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 8%;
+      background: #fffaf6;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 12px rgba(80, 50, 50, 0.08);
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: bold;
+      color: var(--brand-dark);
+      letter-spacing: 1px;
+    }
+
+    .logo span {
+      color: var(--gold);
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 25px;
+    }
+
+    nav ul a {
+      font-size: 14px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    nav ul a:hover {
+      color: var(--brand);
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 85vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 60px 20px;
+      background: linear-gradient(
+        135deg,
+        #f8e9e9,
+        #fffaf6,
+        #f2e5d2
+      );
+    }
+
+    .hero-content {
+      max-width: 750px;
+      animation: rise 1s ease;
+    }
+
+    .hero h1 {
+      font-size: 55px;
+      color: var(--brand-dark);
+      margin-bottom: 15px;
+    }
+
+    .hero h1 span {
+      color: var(--gold);
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 18px;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 13px 28px;
+      background: var(--brand);
+      color: white;
+      border-radius: 30px;
+      font-weight: bold;
+      transition: 0.3s;
+      border: 1px solid var(--brand);
+    }
+
+    .btn:hover {
+      background: var(--brand-dark);
+      transform: translateY(-3px);
+    }
+
+    @keyframes rise {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* COMMON SECTION */
+    section {
+      padding: 75px 8%;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 34px;
+      color: var(--brand-dark);
+      margin-bottom: 12px;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: var(--muted);
+      margin-bottom: 40px;
+    }
+
+    /* ABOUT */
+    .about {
+      text-align: center;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    .about p {
+      color: var(--muted);
+      font-size: 16px;
+      margin-top: 15px;
+    }
+
+    /* MENU */
+    .menu {
+      background: var(--blush);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .card {
+      background: white;
+      padding: 30px 22px;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: 0 5px 20px rgba(80, 50, 50, 0.07);
+      border-bottom: 3px solid var(--gold);
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 10px 25px rgba(80, 50, 50, 0.12);
+    }
+
+    .card .symbol {
+      font-size: 35px;
+      margin-bottom: 12px;
+    }
+
+    .card h3 {
+      color: var(--brand-dark);
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* REVIEWS */
+    .reviews {
+      background: #fffaf6;
+    }
+
+    .review-note {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 25px;
+    }
+
+    .review-card {
+      background: var(--blush);
+      padding: 25px;
+      border-radius: 12px;
+      text-align: center;
+      border: 1px solid #ead4d4;
+    }
+
+    .review-card p {
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .review-card h4 {
+      color: var(--brand-dark);
+      margin-top: 15px;
+    }
+
+    /* CONTACT */
+    .contact {
+      background: var(--blush);
+      text-align: center;
+    }
+
+    .contact-details {
+      max-width: 650px;
+      margin: auto;
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(80, 50, 50, 0.07);
+    }
+
+    .contact-details p {
+      margin: 12px 0;
+      color: var(--muted);
+    }
+
+    .contact-details strong {
+      color: var(--brand-dark);
+    }
+
+    .contact-buttons {
+      margin-top: 25px;
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .call-btn {
+      background: var(--gold);
+      border-color: var(--gold);
+    }
+
+    .call-btn:hover {
+      background: #a9823e;
+    }
+
+    /* FLOATING WHATSAPP */
+    .whatsapp {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      width: 55px;
+      height: 55px;
+      border-radius: 50%;
+      background: #25D366;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 27px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      z-index: 99;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--brand-dark);
+      color: white;
+      text-align: center;
+      padding: 25px 15px;
+      font-size: 14px;
+    }
+
+    footer span {
+      color: #f3d99c;
+    }
+
+    /* MOBILE RESPONSIVE */
+    @media (max-width: 768px) {
+      nav {
+        flex-direction: column;
+        gap: 12px;
+        padding: 15px;
+      }
+
+      nav ul {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      nav ul a {
+        font-size: 12px;
+      }
+
+      .hero {
+        min-height: 70vh;
+      }
+
+      .hero h1 {
+        font-size: 38px;
+      }
+
+      .hero p {
+        font-size: 16px;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 55px 6%;
+      }
+
+      .section-title {
+        font-size: 28px;
+      }
+
+      .contact-details {
+        padding: 22px 15px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="logo">Glow <span>Studio</span></div>
+
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-content">
+      <h1>Welcome to <span>Glow Studio</span></h1>
+
+      <p>
+        Beauty, elegance and style come together.
+        Discover a welcoming space for your beauty and self-care needs.
+      </p>
+
+      <a href="#menu" class="btn">Explore Our Menu</a>
+    </div>
+  </header>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about">
+      <h2 class="section-title">About Glow Studio</h2>
+
+      <p class="section-subtitle">
+        Your beauty and self-care destination in Tirupati
+      </p>
+
+      <p>
+        Glow Studio is a beauty salon located in Tirupati,
+        Andhra Pradesh. We offer a range of beauty and
+        personal-care services in a comfortable and welcoming
+        setting. From hair styling to makeup and nail care,
+        our aim is to make every visit a pleasant experience.
+      </p>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section class="menu" id="menu">
+    <h2 class="section-title">Our Menu</h2>
+
+    <p class="section-subtitle">
+      Explore our beauty and salon services
+    </p>
+
+    <div class="cards">
+
+      <div class="card">
+        <div class="symbol">✂️</div>
+        <h3>Hair Styling</h3>
+        <p>
+          Hair styling services for different occasions
+          and personal preferences.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="symbol">🌸</div>
+        <h3>Skin Care</h3>
+        <p>
+          Skin-care services designed for a relaxing
+          self-care experience.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="symbol">💄</div>
+        <h3>Makeup</h3>
+        <p>
+          Makeup services for celebrations and
+          special occasions.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="symbol">👰</div>
+        <h3>Bridal Makeup</h3>
+        <p>
+          Bridal makeup services for your
+          special wedding celebration.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="symbol">💅</div>
+        <h3>Manicure & Pedicure</h3>
+        <p>
+          Nail and hand-and-foot care services
+          for a refreshing experience.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="reviews" id="reviews">
+    <h2 class="section-title">Customer Reviews</h2>
+
+    <p class="section-subtitle">
+      Feedback from our customers
+    </p>
+
+    <p class="review-note">
+      Genuine customer reviews will be added after feedback is received.
+    </p>
+
+    <div class="cards">
+
+      <div class="review-card">
+        <p>
+          Genuine customer feedback will appear here.
+        </p>
+        <h4>Customer Review 1</h4>
+      </div>
+
+      <div class="review-card">
+        <p>
+          Genuine customer feedback will appear here.
+        </p>
+        <h4>Customer Review 2</h4>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <h2 class="section-title">Contact Us</h2>
+
+    <p class="section-subtitle">
+      We look forward to welcoming you!
+    </p>
+
+    <div class="contact-details">
+
+      <p>
+        <strong>Address:</strong><br>
+        Raghavendra Nagar, Satyanarayana Puram,
+        Tirupati, Andhra Pradesh - 517501
+      </p>
+
+      <p>
+        <strong>Phone:</strong><br>
+        <a href="tel:+919182244813">+91 91822 44813</a>
+      </p>
+
+      <p>
+        <strong>Opening Hours:</strong><br>
+        10:00 AM – 8:00 PM
+      </p>
+
+      <div class="contact-buttons">
+        <a href="tel:+919182244813" class="btn call-btn">
+          Call Us
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FLOATING WHATSAPP -->
+  <!-- Add the WhatsApp number here when available -->
+  <a
+    href="#contact"
+    class="whatsapp"
+    aria-label="Contact details"
+    title="Contact details"
+  >
+    ✆
+  </a>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>
+      © 2027 <span>Glow Studio</span>.
+      All Rights Reserved.
+    </p>
+
+    <p>
+      Beauty • Elegance • Self-Care
+    </p>
+
+    <p>
+      Tirupati, Andhra Pradesh
+    </p>
+  </footer>
+
+</body>
+</html>
